@@ -29,7 +29,6 @@ const MODEL_FAMILY: Record<string, string> = {
 }
 
 export const PRICING: Record<string, ModelPricing> = {
-  // TODO: verify opus-4.7 pricing at platform.claude.com/docs
   'opus-4.7':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
   'opus-4.6':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
   'opus-4.5':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
