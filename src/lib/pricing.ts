@@ -13,31 +13,85 @@ export interface ModelPricing {
 
 // Map raw model strings to pricing family
 const MODEL_FAMILY: Record<string, string> = {
-  'claude-opus-4-7': 'opus-4.7',
-  'claude-opus-4-6': 'opus-4.6',
-  'claude-opus-4-5': 'opus-4.5',
-  'claude-opus-4-5-20251101': 'opus-4.5',
-  'claude-opus-4-1': 'opus-4.1',
-  'claude-opus-4-1-20250805': 'opus-4.1',
-  'claude-opus-4-20250514': 'opus-4',
-  'claude-sonnet-4-6': 'sonnet-4.6',
-  'claude-sonnet-4-5': 'sonnet-4.5',
-  'claude-sonnet-4-5-20250929': 'sonnet-4.5',
-  'claude-sonnet-4-20250514': 'sonnet-4',
   'claude-haiku-4-5-20251001': 'haiku-4.5',
   'claude-haiku-4-5': 'haiku-4.5',
+  'claude-opus-4-1-20250805': 'opus-4.1',
+  'claude-opus-4-1': 'opus-4.1',
+  'claude-opus-4-20250514': 'opus-4',
+  'claude-opus-4-5-20251101': 'opus-4.5',
+  'claude-opus-4-5': 'opus-4.5',
+  'claude-opus-4-6': 'opus-4.6',
+  'claude-opus-4-7': 'opus-4.7',
+  'claude-sonnet-4-20250514': 'sonnet-4',
+  'claude-sonnet-4-5-20250929': 'sonnet-4.5',
+  'claude-sonnet-4-5': 'sonnet-4.5',
+  'claude-sonnet-4-6': 'sonnet-4.6',
 }
 
 export const PRICING: Record<string, ModelPricing> = {
-  'opus-4.7':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
-  'opus-4.6':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
-  'opus-4.5':   { input:  5.00, output: 25.00, cacheWrite5m:  6.25, cacheWrite1h: 10.00, cacheRead: 0.50 },
-  'opus-4.1':   { input: 15.00, output: 75.00, cacheWrite5m: 18.75, cacheWrite1h: 30.00, cacheRead: 1.50 },
-  'opus-4':     { input: 15.00, output: 75.00, cacheWrite5m: 18.75, cacheWrite1h: 30.00, cacheRead: 1.50 },
-  'sonnet-4.6': { input:  3.00, output: 15.00, cacheWrite5m:  3.75, cacheWrite1h:  6.00, cacheRead: 0.30 },
-  'sonnet-4.5': { input:  3.00, output: 15.00, cacheWrite5m:  3.75, cacheWrite1h:  6.00, cacheRead: 0.30 },
-  'sonnet-4':   { input:  3.00, output: 15.00, cacheWrite5m:  3.75, cacheWrite1h:  6.00, cacheRead: 0.30 },
-  'haiku-4.5':  { input:  1.00, output:  5.00, cacheWrite5m:  1.25, cacheWrite1h:  2.00, cacheRead: 0.10 },
+  "haiku-4.5": {
+    "cacheRead": 0.10,
+    "cacheWrite1h": 2,
+    "cacheWrite5m": 1.25,
+    "input": 1,
+    "output": 5
+  },
+  "opus-4": {
+    "cacheRead": 1.50,
+    "cacheWrite1h": 30,
+    "cacheWrite5m": 18.75,
+    "input": 15,
+    "output": 75
+  },
+  "opus-4.1": {
+    "cacheRead": 1.50,
+    "cacheWrite1h": 30,
+    "cacheWrite5m": 18.75,
+    "input": 15,
+    "output": 75
+  },
+  "opus-4.5": {
+    "cacheRead": 0.50,
+    "cacheWrite1h": 10,
+    "cacheWrite5m": 6.25,
+    "input": 5,
+    "output": 25
+  },
+  "opus-4.6": {
+    "cacheRead": 0.50,
+    "cacheWrite1h": 10,
+    "cacheWrite5m": 6.25,
+    "input": 5,
+    "output": 25
+  },
+  "opus-4.7": {
+    "cacheRead": 0.50,
+    "cacheWrite1h": 10,
+    "cacheWrite5m": 6.25,
+    "input": 5,
+    "output": 25
+  },
+  "sonnet-4": {
+    "cacheRead": 0.30,
+    "cacheWrite1h": 6,
+    "cacheWrite5m": 3.75,
+    "input": 3,
+    "output": 15
+  },
+  "sonnet-4.5": {
+    "cacheRead": 0.30,
+    "cacheWrite1h": 6,
+    "cacheWrite5m": 3.75,
+    "input": 3,
+    "output": 15
+  },
+  "sonnet-4.6": {
+    "cacheRead": 0.30,
+    "cacheWrite1h": 6,
+    "cacheWrite5m": 3.75,
+    "input": 3,
+    "output": 15
+  },
 }
 
 export const PRICING_LAST_VERIFIED = '2026-04-14'
@@ -57,15 +111,15 @@ export function getModelPricing(model: string): ModelPricing {
 export function getModelDisplayName(model: string): string {
   const family = getModelFamily(model)
   const names: Record<string, string> = {
-    'opus-4.7': 'Opus 4.7',
-    'opus-4.6': 'Opus 4.6',
-    'opus-4.5': 'Opus 4.5',
-    'opus-4.1': 'Opus 4.1',
-    'opus-4': 'Opus 4',
-    'sonnet-4.6': 'Sonnet 4.6',
-    'sonnet-4.5': 'Sonnet 4.5',
-    'sonnet-4': 'Sonnet 4',
     'haiku-4.5': 'Haiku 4.5',
+    'opus-4.1': 'Opus 4.1',
+    'opus-4.5': 'Opus 4.5',
+    'opus-4.6': 'Opus 4.6',
+    'opus-4.7': 'Opus 4.7',
+    'opus-4': 'Opus 4',
+    'sonnet-4.5': 'Sonnet 4.5',
+    'sonnet-4.6': 'Sonnet 4.6',
+    'sonnet-4': 'Sonnet 4',
   }
   return names[family] ?? model
 }
